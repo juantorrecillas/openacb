@@ -498,6 +498,8 @@ calculate_player_stats <- function(season_id,
   # Basic stats aggregation by player
   basic_stats <- df %>%
     filter(!is.na(license.licenseNick) & license.licenseNick != "") %>%
+    # the feed sends some full names with extra spaces ("Bastien  Vautier "), which split one player into two rows
+    mutate(license.licenseStr = trimws(gsub("\\s+", " ", license.licenseStr))) %>%
     group_by(license.id, license.licenseNick, license.licenseAbbrev, license.licenseStr, team.team_actual_name) %>%
     summarise(
       # Shooting
