@@ -366,6 +366,7 @@ const canonicalBuildCases = [
   ['shotCharts', { player: { licenseId: 8, playerDisplay: 'Mario Hezonja' } }, '/tiro/cartas/jugador/mario-hezonja--8'],
   ['zoneLeaders', {}, '/tiro/lideres'],
   ['about', {}, '/info'],
+  ['contact', {}, '/contacto'],
 ]
 
 test('every canonical manifest route has a matching public builder', () => {

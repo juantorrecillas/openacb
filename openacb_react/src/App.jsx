@@ -5,10 +5,11 @@ import SiteHeader from './components/SiteHeader'
 import { getPageMetadata, updatePageMetadata } from './seo/metadata.js'
 import { getPrerenderedPage } from './seo/prerender.js'
 import { trackEvent, trackPageview } from './utils/analytics.js'
-import { BarChart3, Target, Users, TrendingUp, Percent, Trophy, Info, UserCircle, GitCompareArrows, Fingerprint, Activity, Crown, Flame, Scale, Sparkles } from 'lucide-react'
+import { BarChart3, Target, Users, TrendingUp, Percent, Trophy, Info, UserCircle, GitCompareArrows, Fingerprint, Activity, Crown, Flame, Scale, Sparkles, Mail } from 'lucide-react'
 import {
   ROUTE_MANIFEST,
   buildAboutPath,
+  buildContactPath,
   buildFourFactorsPath,
   buildGamesPath,
   buildLineupAnalysisPath,
@@ -36,6 +37,7 @@ import { addPlayerNames, buildProfileSlugs } from './utils/profileSlugs.js'
 const PAGE_LOADERS = {
   home: () => import('./pages/Home'),
   about: () => import('./pages/About'),
+  contact: () => import('./pages/Contact'),
   teams: () => import('./pages/TeamStats'),
   fingerprint: () => import('./pages/TeamFingerprint'),
   matchup: () => import('./pages/TeamMatchup'),
@@ -63,6 +65,7 @@ const LineupRankings = lazy(PAGE_LOADERS.rankings)
 const FourFactors = lazy(PAGE_LOADERS.factors)
 const PlayerProfile = lazy(PAGE_LOADERS.profile)
 const About = lazy(PAGE_LOADERS.about)
+const Contact = lazy(PAGE_LOADERS.contact)
 const PlayerSimilarity = lazy(PAGE_LOADERS.similarity)
 const PlayerComparison = lazy(PAGE_LOADERS.comparison)
 const TeamFingerprint = lazy(PAGE_LOADERS.fingerprint)
@@ -91,6 +94,7 @@ const DATA_RESOURCES = {
 const DATA_REQUIREMENTS = {
   home: [],
   about: [],
+  contact: [],
   teams: ['teamsByStage', 'teamLogos'],
   fingerprint: ['teams', 'players', 'playerIndex', 'playerNames', 'playerBio', 'teamLogos'],
   matchup: ['teams', 'teamLogos'],
@@ -128,6 +132,7 @@ const TAB_PATHS = {
   shots: buildShotChartsPath(),
   zoneleaders: buildZoneLeadersPath(),
   about: buildAboutPath(),
+  contact: buildContactPath(),
 }
 
 // navigation structure: single tabs and grouped dropdowns
@@ -172,6 +177,7 @@ const NAV = [
     ],
   },
   { id: 'about', label: 'Proyecto', short: 'Proyecto', icon: Info, single: true },
+  { id: 'contact', label: 'Contacto', short: 'Contacto', icon: Mail, single: true },
 ]
 
 // return the group id that contains the given tab id
@@ -676,6 +682,7 @@ function App() {
                   />
                 } />
                 <Route path={buildAboutPath()} element={<About />} />
+                <Route path={buildContactPath()} element={<Contact />} />
                 {ROUTE_MANIFEST.flatMap(route => route.legacyPatterns.map(path => (
                   <Route key={`legacy:${path}`} path={path} element={<LegacyRedirect context={routingContext} />} />
                 )))}

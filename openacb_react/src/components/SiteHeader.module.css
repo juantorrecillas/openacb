@@ -20,8 +20,9 @@
 .navLink svg { color: #627d98; flex-shrink: 0; transition: transform .18s ease-out; }
 .navLink[aria-expanded='true'] svg { transform: rotate(180deg); }
 .projectLink { margin-left: 16px; color: #334e68; }
+.projectLink + .projectLink { margin-left: 0; }
 .dropdown { position: absolute; top: 100%; left: 0; width: 272px; background: #fff; box-shadow: 0 8px 20px rgba(16,42,67,.14); padding: 6px 0; }
-.navGroup:nth-last-child(-n+3) .dropdown { right: 0; left: auto; }
+.navGroup:nth-last-child(-n+4) .dropdown { right: 0; left: auto; }
 .dropdown a { display: flex; align-items: center; padding: 11px 18px; min-height: 44px; color: #334e68; font-size: 14px; line-height: 1.5; }
 .dropdown a:hover { background: #f0f4f8; color: #102a43; }
 .dropdown a[aria-current='page'] { color: #a43900; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }

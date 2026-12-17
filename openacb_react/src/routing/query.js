@@ -193,6 +193,7 @@ const ROUTE_QUERY_SCHEMA_DEFINITIONS = {
     integerQueryField('min-intentos', { min: 3, max: 50, defaultValue: 15 }),
   ]),
   about: Object.freeze([]),
+  contact: Object.freeze([]),
 }
 
 export const ROUTE_QUERY_SCHEMAS = Object.freeze({

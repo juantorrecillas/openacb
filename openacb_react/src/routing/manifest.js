@@ -1,5 +1,6 @@
 import {
   buildAboutPath,
+  buildContactPath,
   buildFourFactorsPath,
   buildGamesPath,
   buildHomePath,
@@ -171,6 +172,12 @@ export const ROUTE_MANIFEST = Object.freeze([
     title: 'Sobre OpenACB: datos, métricas y código abierto',
     description: 'Conoce OpenACB, el proyecto gratuito de estadísticas avanzadas de la Liga Endesa. Consulta el origen de los datos, las métricas y el código abierto.',
   }),
+  route({
+    id: 'contact', sectionId: 'contacto', navGroupId: 'contact', tabId: 'contact',
+    label: 'Contacto', patterns: ['/contacto'], legacyPatterns: [], build: () => buildContactPath(),
+    title: 'Contacto',
+    description: 'Escribe a OpenACB para enviar comentarios o sugerencias, o para avisar de un error en los datos: por correo, en X o en GitHub.',
+  }),
 ])
 
 export const ROUTES_BY_ID = Object.freeze(Object.fromEntries(ROUTE_MANIFEST.map(item => [item.id, item])))
@@ -182,6 +189,7 @@ export const NAVIGATION_GROUPS = Object.freeze([
   Object.freeze({ id: 'alineaciones', label: 'Alineaciones', routeIds: Object.freeze(['lineupAnalysis', 'lineupRankings']) }),
   Object.freeze({ id: 'tiro', label: 'Tiro', routeIds: Object.freeze(['shotCharts', 'zoneLeaders']) }),
   Object.freeze({ id: 'about', label: 'Info', routeIds: Object.freeze(['about']), single: true }),
+  Object.freeze({ id: 'contact', label: 'Contacto', routeIds: Object.freeze(['contact']), single: true }),
 ])
 
 export const SECTION_REDIRECTS = Object.freeze({

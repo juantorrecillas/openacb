@@ -35,6 +35,7 @@ function gameSegment(game, name) {
 
 export const buildHomePath = () => '/'
 export const buildAboutPath = () => '/info'
+export const buildContactPath = () => '/contacto'
 
 export const buildTeamStatsPath = () => '/equipos/estadisticas'
 export const buildFourFactorsPath = () => '/equipos/cuatro-factores'
@@ -151,6 +152,7 @@ export const PATH_BUILDERS = Object.freeze({
   playerShotChart: buildPlayerShotChartPath,
   zoneLeaders: buildZoneLeadersPath,
   about: buildAboutPath,
+  contact: buildContactPath,
 })
 
 export function legacyTeamNameSlug(name) {

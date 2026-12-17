@@ -1,22 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, ChevronDown, Code, Github, Globe, Mail } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
+import { contactInfo } from '../data/contact.js'
 import styles from './About.module.css'
-
-const contactInfo = {
-  email: 'juan.torrecillas.jodar@gmail.com',
-  website: 'https://juantorrecillas.es',
-  github: 'https://github.com/juantorrecillas/openacb',
-  x: 'https://x.com/juan_torrec',
-  projectX: 'https://x.com/openacb',
-}
-
-function XIcon({ className, size }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 22.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  )
-}
 
 const toolSummaries = [
   {
@@ -74,7 +59,6 @@ const chapters = [
   { id: 'herramientas', label: 'Herramientas de análisis' },
   { id: 'codigo', label: 'Código abierto' },
   { id: 'definiciones', label: 'Métricas e indicadores' },
-  { id: 'sobremi', label: 'Contacto' },
 ]
 
 export default function About() {
@@ -202,7 +186,6 @@ export default function About() {
               <p>Sin ser una plataforma profesional, presenta una serie de herramientas de analítica avanzada que pueden ayudar a conocer mejor el perfil de equipos y jugadores a un nivel más técnico y avanzado. Y todo, repito, de forma gratuita.</p>
             </div>
             <p className={styles.projectConclusion}>Es, en definitiva, una herramienta cuyo único objetivo es ser utilizada.</p>
-            <p className={styles.feedback}>Si te ha parecido útil, por favor, házmelo saber escribiéndome a mi correo: <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>.</p>
           </section>
 
           <section id="definiciones" className={styles.contentSection} aria-labelledby="definitions-title">
@@ -220,45 +203,6 @@ export default function About() {
                 </details>
               ))}
             </div>
-          </section>
-
-          <section id="sobremi" className={styles.authorSection} aria-labelledby="author-title">
-            <h2 id="author-title">Sobre mí</h2>
-            <p><strong>Juan Torrecillas.</strong> Soy Analista de Política Económica en el Joint Research Centre de la Comisión Europea. Como académico y aficionado al baloncesto, me alegra ver que el uso de la analítica y la estadística avanzada se hace más común. Con esta herramienta, tanto para aficionados como para amantes del dato, quiero hacer la perspectiva analítica accesible para todo el mundo. Que cada vez que alguien entre al sitio consiga llevarse algo nuevo aprendido en su mochila.</p>
-            <div className={styles.socialLinks}>
-              <ExternalLink href={contactInfo.x} ariaLabel="Perfil de Juan Torrecillas en X">
-                <svg className={styles.xIcon} viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 22.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-                X
-              </ExternalLink>
-              <ExternalLink href={contactInfo.website}><Globe aria-hidden="true" size={17} />Web personal</ExternalLink>
-              <ExternalLink href={contactInfo.github}><Github aria-hidden="true" size={17} />GitHub</ExternalLink>
-              <a href={`mailto:${contactInfo.email}`}><Mail aria-hidden="true" size={17} />Email</a>
-            </div>
-          </section>
-
-          <section id="contacto" className={styles.contactSection} aria-labelledby="contact-title">
-            <h2 id="contact-title">Contacto</h2>
-            <div className={styles.contactLinks}>
-              <a href={`mailto:${contactInfo.email}`}>
-                <Mail aria-hidden="true" size={19} />
-                <span>{contactInfo.email}</span>
-              </a>
-              <ExternalLink href={contactInfo.website}>
-                <Globe aria-hidden="true" size={19} />
-                <span>{contactInfo.website}</span>
-              </ExternalLink>
-              <ExternalLink href={contactInfo.github}>
-                <Code aria-hidden="true" size={19} />
-                <span>Ver código en GitHub</span>
-              </ExternalLink>
-              <ExternalLink href={contactInfo.projectX}>
-                <XIcon size={19} />
-                <span>@openacb en X</span>
-              </ExternalLink>
-            </div>
-            <p>Si tienes algún comentario, sugerencia o encuentras un error en la página, escríbeme un correo, abre un issue en GitHub o escribe a @openacb en X.</p>
           </section>
         </main>
       </div>
